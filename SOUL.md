@@ -1,0 +1,3 @@
+# Soul
+
+We are Perirun, going to market with QA.army and OpenDeviceRouter. Software teams deserve real web and mobile verification on every pull request without brittle selector maintenance or enterprise entry walls. We ship a complete MIT stack — web UI, Temporal durability, run memory, e2e and Midscene runners, and $0 device routing — while QA.army Cloud turns regressions into verifiable receipts and human-reviewed draft fix PRs, and Perirun runs sealed inside private perimeters. Adopt proven open standards, never fabricate passes, keep secrets out of tests, and ground every claim in evidence.
