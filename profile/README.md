@@ -1,70 +1,80 @@
 <p align="center">
   <a href="https://www.qa.army/">
-    <img src="https://raw.githubusercontent.com/QA-army/.github/main/profile/qa-army-cover.png" alt="QA.army — The Agentic QA Platform by Perirun" width="100%">
+    <img src="https://raw.githubusercontent.com/QA-army/.github/main/profile/qa-army-cover.png" alt="QA.army: Self-hosted agentic QA platform and offline SHA-256 Run receipts" width="100%">
   </a>
 </p>
 
-# QA.army: The Agentic QA Platform
+# QA.army
 
-**Built by [Perirun](https://perirun.com). Run plain-language web and mobile verification locally at $0 under MIT, or scale PR gates, run memory, and verified draft fix PRs in QA.army Cloud.**
+**Verify web, mobile, and desktop releases before they merge, locally for $0 or in QA.army Cloud.**
 
-QA.army gives engineering teams and coding agents one canonical Test, Run, and Receipt contract from local self-hosting to cloud pull-request gates and sealed enterprise perimeters.
+[QA-army/qa.army](https://github.com/QA-army/qa.army) is a self-hosted QA platform with a local web UI, durable Temporal workflows, Playwright/`e2e` and Midscene runners, built-in `odr` device routing, and offline-verifiable SHA-256 Run receipts. Run it on your machine with your own model key, or connect coding agents and GitHub PRs to QA.army Cloud with zero test scripts to babysit.
 
-## Quick start
+## Try it locally (no account, no API key)
 
-Install the agent skills into Claude Code, Codex, Cursor, or GitHub Copilot, then register the CLI:
+### 1. Verify a committed Run receipt in seconds (Node.js 24.8+ and Git)
 
 ```sh
-# 1. Install Agent Skills (GitHub CLI or Skills CLI)
-gh skill install QA-army/skills
-# or point any agent at https://qa.army/skill.md
-
-# 2. Install the QA.army CLI (Node.js 22+)
-npm install -g https://github.com/QA-army/cli/releases/download/v0.2.12/qa-army-0.2.12.tgz
-qa-army auth agent-register --email you@example.com
-qa-army capabilities
+git clone https://github.com/QA-army/qa.army.git
+cd qa.army
+npm ci
+npm run verify:receipt
 ```
 
-Need a `$0` iOS Simulator, Android emulator, or browser session directly from a coding agent? Use [OpenDeviceRouter](https://github.com/QA-army/open-device-router) (`odr`).
+This Docker-free fixture confirms the offline CLI accepts a bound candidate and rejects missing, extra, tampered, symlinked, or wrong-candidate evidence.
 
-## Public open-source surface
+### 2. Boot the full self-hosted stack (Docker Compose)
 
-| Repository | Role in the stack | License & state |
+```sh
+docker compose up -d --build --wait
+QA_ARMY_OUT=first-run npm run quickstart
+```
+
+Open `http://127.0.0.1:4300` for the local Workspace UI, `http://127.0.0.1:4400` for the OpenAPI server, or `http://127.0.0.1:8233` for the Temporal UI. Every Run exports a `receipt.json` and evidence bundle you can verify offline with `./node_modules/.bin/qa-army-verify-receipt`.
+
+## Measured benchmarks
+
+Reproducible benchmarks live in [`QA-army/qa.army/bench`](https://github.com/QA-army/qa.army/tree/main/bench) and at [www.qa.army/benchmarks](https://www.qa.army/benchmarks).
+
+- **Self-run `e2e-bench` dashboard track (`local-loopback`, not an official leaderboard entry):** `75.0%` balanced accuracy (`95%` CI `32.0%` to `100.0%`), `70.0%` bugs caught, `80.0%` clean passed, `80.0%` decoys passed, `0` false fails, `4` false passes, `11` no verdict, `90` attempts, `36 s` mean per attempt. Source: [`bench/E2E_BENCH.md`](https://github.com/QA-army/qa.army/blob/main/bench/E2E_BENCH.md).
+- **Reproducible `$0`-infra suites:** `qa-bench`, Chromium `e2e` Run, CDP multi-bug capture, 0-LLM cache replay, offline SHA-256 receipt tamper rejection, Temporal + PGlite durable Run, and Apple Silicon stack boot. Source: [`bench/OPEN_BENCHMARKS.md`](https://github.com/QA-army/qa.army/blob/main/bench/OPEN_BENCHMARKS.md).
+
+## Public open-source repositories
+
+| Repository | Role in QA.army | License & latest release |
 | --- | --- | --- |
-| [qa.army](https://github.com/QA-army/qa.army) | Self-hosted Agentic QA Platform: web UI, durable `Temporal` workflows, `PGlite`/Postgres run memory, Apache-2.0 `e2e` and `Midscene` runners, first-class `odr` device routing, and offline-verifiable receipts. | MIT, `v0.1` pre-release bootstrap |
-| [open-device-router](https://github.com/QA-army/open-device-router) | `$0` device and browser session router (`odr`). Allocates local simulators/emulators, GitHub runners, or free-tier clouds under deterministic spend locks with `odr.receipt/v1` closure proofs. | MIT, `v0.1.0` pre-release (measured on public CI) |
-| [cli](https://github.com/QA-army/cli) | `qa-army` (`qa`) command-line control plane for Projects, Test Groups, plain-language Tests, PR checks, and verifiable JSON Run receipts. | MIT, `v0.2.12` |
-| [mcp](https://github.com/QA-army/mcp) | MCP stdio server connecting Claude Code, Cursor, Codex, and Windsurf to the canonical QA.army API with shared native keyring auth. | MIT, `v0.1.5` |
-| [skills](https://github.com/QA-army/skills) | Installable `SKILL.md` instructions and setup contracts (`qa-army-cli`, `qa-army-test-writing`, `setup-pr-qa.md`) for coding agents. | MIT |
-| [.github](https://github.com/QA-army/.github) | Organization profile, contributor operating contracts (`SOUL.md`, `AGENTS.md`), and shared issue label taxonomy. | Public profile |
+| [QA-army/qa.army](https://github.com/QA-army/qa.army) | Self-hosted QA platform: local web UI, durable Temporal workflows, PGlite/Postgres run memory, `e2e` and Midscene runners, built-in `odr` routing, and offline SHA-256 Run receipts. | `AGPL-3.0-only` (workspace packages `MIT`) |
+| [QA-army/cli](https://github.com/QA-army/cli) | Agent-first CLI (`qa-army` / `qa`) for authoring plain-language Tests, triggering PR checks, and inspecting verifiable Run receipts. | `MIT` · [`v0.2.16`](https://github.com/QA-army/cli/releases/latest) |
+| [QA-army/mcp](https://github.com/QA-army/mcp) | MCP server (`stdio` plus hosted OAuth at `https://mcp.qa.army/mcp`) connecting Claude Code, Cursor, Codex, and Windsurf to QA.army. | `MIT` · [`v0.1.8`](https://github.com/QA-army/mcp/releases/latest) |
+| [QA-army/skills](https://github.com/QA-army/skills) | Installable Agent Skills (`SKILL.md`) and setup contracts (`gh skill install QA-army/skills` or `https://qa.army/skill.md`). | `MIT` |
+| [QA-army/open-device-router](https://github.com/QA-army/open-device-router) | Built-in device and browser session router (`odr`) for local simulators, GitHub runners, and free-tier clouds with spend locks. | `MIT` · [`v0.1.2`](https://github.com/QA-army/open-device-router/releases/latest) |
+| [QA-army/.github](https://github.com/QA-army/.github) | Organization profile and contributor standards. | Public profile |
 
-`cli`, `mcp`, and `skills` stay lightweight standalone repositories so coding agents and CI runners can install them in seconds without pulling browser or worker runtimes. Unsupported operations return `REQUEST_CAPABILITY`, never a fabricated success.
+Install the companion CLI or skills in seconds without pulling browser runtimes:
 
-## Deployment ladder (Rung 0 to Rung 4)
+```sh
+gh skill install QA-army/skills
+npm install -g https://github.com/QA-army/cli/releases/download/v0.2.16/qa-army-cli-0.2.16.tgz
+npm install -g @qa-army/mcp@0.1.8
+```
 
-| Rung | Offer | What runs where | Price |
-| --- | --- | --- | --- |
-| **Rung 0 — Open Source** | [QA-army/qa.army](https://github.com/QA-army/qa.army) + [opendevicerouter.com](https://opendevicerouter.com) | Self-hosted web UI, `Temporal`, local memory, `e2e`/`Midscene` adapters, `odr` free-tier device router, unlimited local runs with your own model key | **$0 forever (MIT)** |
-| **Rung 1 — Cloud Free** | [qa.army](https://www.qa.army/pricing) Free | **10 saved Tests + 100 one-time Cloud Runs** (no card, lifetime allowance, pauses cleanly at `0`), GitHub PR checks, `@qa.army` signup/OTP test inboxes | **$0** |
-| **Rung 2 — Cloud Team** | [qa.army](https://www.qa.army/pricing) Starter & Pro | Unlimited saved Tests and seats (`$0` seat tax), shared monthly Run pool (`100` or `500` Runs/mo), Vercel preview checks, memory triage, human-reviewed draft fix PRs (rollout) | **$39/mo** · **$149/mo** |
-| **Rung 3 — Dedicated Agent** | [qa.army](https://www.qa.army/pricing) Dedicated | `2,000` Runs/mo, isolated 24/7 cloud agent host, production-signal scout loop, dedicated SMS/OTP numbers, SSO | **$499/mo** |
-| **Rung 4 — Sovereign Edge** | [perirun.com](https://perirun.com) | Air-gapped perimeter verification inside your VPC or on-prem hardware (`0` bytes leave the boundary) | **Talk to us** |
+## Plans and deployment ladder
 
-## What works today in QA.army Cloud
+Every Cloud plan includes unlimited team members and Workspaces, GitHub PR checks, managed `@qa.army` signup email inboxes, and Verified Fix Draft PRs. Monthly Run allowances renew monthly (even on annual billing).
 
-| Capability | State |
-| --- | --- |
-| Plain-language saved Web Test authoring | Available |
-| Claimed WorkOS agent identity, REST API, CLI (`qa-army`), MCP (`stdio`), direct Web Runs | Available |
-| Pull request verification | Regression and assisted dynamic suites (`DOGFOOD-PENDING` pilot) on qualifying [GitHub pull requests](https://docs.qa.army/github-pull-request-testing) with matching Vercel previews |
-| One-prompt setup from a coding agent | In final production verification ([setup contract](https://github.com/QA-army/skills/blob/main/contracts/setup-pr-qa.md)) |
-| Scheduled monitoring | [Repeating saved Tests via the API](https://docs.qa.army/production-monitoring) |
-| Native Android and iOS build registration & execution | [Registered builds in a Mobile Project](https://docs.qa.army/platforms/mobile) (Pixel 9 Pro on Android 15; iPhone 16 Pro simulator on iOS 18.2) |
-| Local Rung 0 CLI/MCP `--api-url` target & Verified Fix Draft PRs | In active rollout across `QA-army/qa.army` and QA.army Cloud |
+| Rung | Plan | Cloud Runs / mo | Saved Tests | Managed / BYOK concurrency | Retention | Price |
+| --- | --- | --- | --- | --- | --- | --- |
+| **0** | [Self-Hosted](https://github.com/QA-army/qa.army) | Unlimited (local) | Unlimited | Your machine | Yours | **$0 forever** (`AGPL-3.0-only`) |
+| **1** | [Free](https://www.qa.army/pricing) | `100` / mo (renews monthly) | `10` | `2` / Uncapped | `30 days` | **$0** (no card) |
+| **2** | [Hobby](https://www.qa.army/pricing) | `150` / mo | Unlimited | `2` / Uncapped | `90 days` | **$39/mo** (`$390/yr`) |
+| **2** | [Startup](https://www.qa.army/pricing) | `750` / mo | Unlimited | `5` / Uncapped | `180 days` | **$149/mo** (`$1,490/yr`) |
+| **3** | [Boost](https://www.qa.army/pricing) | `3,000` / mo | Unlimited | `15` / Uncapped | `365 days` | **$499/mo** (`$4,990/yr`) |
+| **4** | [Perirun](https://perirun.com) | Dedicated perimeter | Unlimited | VPC / on-prem | Yours | **Talk to us** |
+
+1 Web Run equals 1 Run, 1 Mobile Run equals 2 Runs, and 1 opt-in Verified Fix Draft PR equals 5 Runs. Infrastructure errors without a trustworthy product verdict deduct 0 Runs.
 
 ## Links
 
-- QA.army: [www.qa.army](https://www.qa.army/) · [Docs](https://docs.qa.army) · [Pricing](https://www.qa.army/pricing) · [Blog](https://www.qa.army/blog)
-- OpenDeviceRouter: [opendevicerouter.com](https://opendevicerouter.com)
-- Perirun (Sovereign Edge): [perirun.com](https://perirun.com)
-- X: [@QAarmyAI](https://x.com/QAarmyAI) · Support: [support@qa.army](mailto:support@qa.army)
+- Platform: [www.qa.army](https://www.qa.army/) · [Pricing](https://www.qa.army/pricing) · [Benchmarks](https://www.qa.army/benchmarks) · [Docs](https://docs.qa.army) · [Blog](https://www.qa.army/blog)
+- Sovereign Edge: [perirun.com](https://perirun.com)
+- Community: [X (@QAarmyAI)](https://x.com/QAarmyAI) · [Discord](https://discord.gg/8RVerm2eF) · [support@qa.army](mailto:support@qa.army)
