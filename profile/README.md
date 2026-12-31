@@ -67,7 +67,7 @@ Every Cloud plan includes unlimited team members and Workspaces, GitHub PR check
 | **0** | [Self-Hosted](https://github.com/QA-army/qa.army) | Unlimited (local) | Unlimited | Your machine | Yours | **$0 forever** (`AGPL-3.0-only`) |
 | **1** | [Free](https://www.qa.army/pricing) | `100` / mo (renews monthly) | `10` | `2` / Uncapped | `30 days` | **$0** (no card) |
 | **2** | [Hobby](https://www.qa.army/pricing) | `150` / mo | Unlimited | `2` / Uncapped | `90 days` | **$39/mo** (`$390/yr`) |
-| **2** | [Startup](https://www.qa.army/pricing) | `750` / mo | Unlimited | `5` / Uncapped | `180 days` | **$149/mo** (`$1,490/yr`) |
+| **2** | [Startup](https://www.qa.army/pricing) | `750` / mo | Unlimited | `5` / Uncapped | `180 days` | **$249/mo** (`$2,490/yr`); launch offer `$149/mo` |
 | **3** | [Boost](https://www.qa.army/pricing) | `3,000` / mo | Unlimited | `15` / Uncapped | `365 days` | **$499/mo** (`$4,990/yr`) |
 | **4** | [Perirun](https://perirun.com) | Dedicated perimeter | Unlimited | VPC / on-prem | Yours | **Talk to us** |
 
